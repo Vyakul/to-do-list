@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple and clean task management app to manage daily chores, priorities, and deadlines.">
+  <title>My Simple To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <!-- Main Container -->
+  <div class="todo-container">
+    
+    <!-- Title Header -->
+    <header class="todo-header">
+      <h1>My To-Do List App</h1>
+      <p>Stay organized and get things done!</p>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      
+      <!-- Input Task Form -->
+      <section class="form-section">
+        <form id="todoForm">
+          <div class="form-group">
+            <label for="taskText">Task Title:</label>
+            <input type="text" id="taskText" placeholder="What do you need to do?" required>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="taskPriority">Priority Level:</label>
+              <select id="taskPriority">
+                <option value="low">Low Priority</option>
+                <option value="medium" selected>Medium Priority</option>
+                <option value="high">High Priority</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="taskDueDate">Due Date:</label>
+              <input type="date" id="taskDueDate">
+            </div>
+          </div>
+          
+          <button type="submit" id="addBtn" class="primary-btn">Add New Task</button>
+        </form>
+      </section>
+
+      <!-- Filters & Sorting Options -->
+      <section class="controls-section">
+        <div class="filters">
+          <button id="filterAll" class="filter-btn active">All</button>
+          <button id="filterPending" class="filter-btn">Pending</button>
+          <button id="filterCompleted" class="filter-btn">Completed</button>
+        </div>
+        
+        <div class="sorting">
+          <label for="sortTasks">Sort by:</label>
+          <select id="sortTasks">
+            <option value="none">Date Created</option>
+            <option value="dueDate">Due Date</option>
+            <option value="priority">Priority</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Task List Container -->
+      <section class="list-section">
+        <ul id="taskList">
+          <!-- Dynamically populated list items will go here -->
+          <li class="empty-list-msg">No tasks found. Add a task to get started!</li>
+        </ul>
+      </section>
+
+      <!-- Statistics Banner -->
+      <section class="stats-section">
+        <span id="taskCount">Pending Tasks: 0</span>
+        <button id="clearCompletedBtn" class="danger-btn hidden">Clear Completed Tasks</button>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="todo-footer">
+      <p>&copy; 2026 My Beginner To-Do List. Created with HTML, CSS, and vanilla JavaScript.</p>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
